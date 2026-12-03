@@ -32,6 +32,22 @@
       <!-- Мобильный выбор города вылета -->
       <div class="mobile-origin" @click="toggleDropdown('from')">
         {{ currentLang === 'ENG' ? 'From' : 'Из' }} {{ displayedFrom }} <span>⌄</span>
+
+        <div v-if="openDropdown === 'from'" class="dropdown dropdown--from" @click.stop>
+          <button class="dropdown__close" @click="openDropdown = null">✕</button>
+          <div 
+            v-for="city in citiesList" 
+            :key="city.ru" 
+            class="dropdown__city-item"
+            @click="selectCity(city)"
+          >
+            <span class="dropdown__icon">{{ city.icon }}</span>
+            <div>
+              <div class="dropdown__city-name">{{ currentLang === 'ENG' ? city.en : city.ru }}</div>
+              <div class="dropdown__city-sub">{{ currentLang === 'ENG' ? city.countryEn : city.countryRu }}</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Форма поиска -->
@@ -575,10 +591,12 @@ font-size: 20px;
 margin-bottom: 10px;
 }
 .mobile-origin {
+position: relative;
 display: inline-block;
 font-size: 13px;
 margin-bottom: 12px;
 cursor: pointer;
+  }
 }
 .search-field--from {
 display: none;
@@ -591,6 +609,5 @@ width: 320px;
 }
 .cal-months {
 grid-template-columns: 1fr;
-}
 }
 </style>
