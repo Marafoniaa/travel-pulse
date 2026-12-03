@@ -1,0 +1,44 @@
+@import url('https://googleapis.com');
+
+:root {
+  --primary-blue: #0062D1;
+  --primary-blue-hover: #0051ad;
+  --accent-orange: #FF7A00;
+  --accent-orange-hover: #e56d00;
+  --text-dark: #1A1A1A;
+  --text-gray: #6B7280;
+  --border-color: #E5E7EB;
+  --bg-light: #F3F4F6;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--white);
+  line-height: 1.4;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+}
